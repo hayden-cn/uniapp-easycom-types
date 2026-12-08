@@ -1,5 +1,5 @@
 import { mkdir, rm, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { join } from 'node:path/posix'
 import { afterEach, expect, test } from 'vitest'
 import { resolveCommentsJson, resolveNodeModulePath } from '../src/core/utils'
 

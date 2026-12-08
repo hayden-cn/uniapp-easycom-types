@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs'
-import { join, relative } from 'node:path'
+import { join, relative } from 'node:path/posix'
 
 export const resolveCommentsJson = (content: string) => {
   const contentWithoutComments = content.replace(
@@ -58,7 +58,7 @@ export const resolveNodeModulePath = (
   if (!existsSync(pkgJsonPath)) return pattern
 
   const pkgJson = JSON.parse(readFileSync(pkgJsonPath, 'utf-8'))
-  const exports = pkgJson.exports
+  const exports = pkgJson.exports as Object
   if (!exports) return pattern
 
   const normalizedSubpath = subpath.startsWith('.') ? subpath : `./${subpath}`
